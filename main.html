@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoạt động làm mô hình nguyên tử</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+
+    body {
+      font-family:'Poppins',sans-serif;
+      background: linear-gradient(270deg,#0ea5e9,#2563eb,#6366f1,#0ea5e9);
+      background-size: 800% 800%;
+      animation: gradientBG 15s ease infinite;
+      color:#0f172a;
+    }
+
+    @keyframes gradientBG {
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    /* NAV */
+    nav{
+      position:sticky;
+      top:0;
+      backdrop-filter:blur(10px);
+      background:rgba(255,255,255,0.7);
+      display:flex;
+      justify-content:space-between;
+      padding:12px 40px;
+      z-index:1000;
+      box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    nav a{
+      margin-left:20px;
+      text-decoration:none;
+      font-weight:600;
+      color:#1e3a8a;
+    }
+
+    nav a:hover{color:#0ea5e9}
+
+    header {
+      background: linear-gradient(135deg,#2563eb,#0ea5e9);
+      color:white;
+      padding:70px 20px;
+      text-align:center;
+      font-size:34px;
+      font-weight:700;
+      text-shadow:0 0 15px rgba(255,255,255,0.6);
+    }
+
+    header p {
+        font-size: 15px;
+    }
+
+    section {
+      max-width:1100px;
+      margin:40px auto;
+      background:rgba(255,255,255,0.95);
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 15px 40px rgba(0,0,0,0.25);
+      backdrop-filter: blur(10px);
+      transition:0.4s;
+    }
+
+    section:hover{
+      transform:translateY(-8px);
+    }
+
+    h2 {
+      margin-bottom:15px;
+      background: linear-gradient(to right,#2563eb,#0ea5e9);
+      -webkit-background-clip: text;
+      color: transparent;
+      font-size:24px;
+    }
+
+    .step {
+      margin-bottom:20px;
+      padding:20px;
+      border-radius:15px;
+      background:#f1f5f9;
+      box-shadow:0 8px 20px rgba(0,0,0,0.15);
+      transition:0.3s;
+    }
+
+    .step p {
+        font-size: 17px;
+        margin-left: 17px;
+        margin-top: 5px;
+        text-align: justify;
+    }
+
+    .step ul li {
+        font-size: 17px;
+        margin-left: 30px;
+        margin-top: 5px;
+        text-align: justify;
+    }
+
+    .step:hover{
+      transform:scale(1.03);
+    }
+
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:15px;
+    }
+
+    .gallery img {
+      width:100%;
+      border-radius:15px;
+      transition:0.4s;
+      border:4px solid white;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.07);
+      box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    table {
+      width:100%;
+      border-collapse:collapse;
+      margin-top:10px;
+      border-radius:10px;
+      overflow:hidden;
+    }
+
+    th{
+      background: linear-gradient(135deg,#2563eb,#0ea5e9);
+      color:white;
+    }
+
+    td,th {
+      padding:12px;
+      text-align:center;
+    }
+
+    tr:nth-child(even){background:#e2e8f0}
+
+    /* 3D Atom */
+    .atom {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 50px auto;
+    }
+
+    .nucleus {
+      position:absolute;
+      width:60px;height:60px;
+      background: radial-gradient(circle,#f97316,#dc2626);
+      border-radius:50%;
+      top:50%;left:50%;transform:translate(-50%,-50%);
+      box-shadow:0 0 25px #f97316;
+    }
+
+    .orbit {
+      position:absolute;
+      border:2px dashed #0ea5e9;
+      border-radius:50%;
+      animation: spin 6s linear infinite;
+    }
+
+    .orbit1 {width:140px;height:140px;top:50px;left:50px}
+    .orbit2 {width:220px;height:220px;top:10px;left:10px;animation-duration:10s}
+
+    .electron {
+      width:16px;height:16px;
+      background:#facc15;
+      border-radius:50%;
+      position:absolute;
+      top:-8px;left:50%;transform:translateX(-50%);
+      box-shadow:0 0 15px #facc15;
+    }  
+
+    .btn-1 {
+        width: 150px;
+        height: 50px;
+        font-weight: bold;
+        border: 2px solid white;
+        border-radius: 25px;
+        background: orange;
+        font-size: 15px;
+    }
+
+    .btn-1 a {
+        color:black;
+    }
+
+    .btn-2 {
+        float:right;
+        width: 150px;
+        height: 50px;
+        font-weight: bold;
+        border: 2px solid;
+        border-radius: 25px;
+        margin-top: 10px;
+        background: rgb(84, 186, 249);
+        color:white;
+        font-size: 15px;
+    }
+
+    .btn-2 a {
+        color:white;
+    }
+
+    @keyframes spin {
+      from {transform: rotate(0deg)}
+      to {transform: rotate(360deg)}
+    }
+
+    a{
+      color:#2563eb;
+      font-weight:700;
+      text-decoration:none;
+    }
+
+    a:hover{ text-decoration:underline }
+
+    footer{
+      text-align:center;
+      padding:20px;
+      color:white;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <div><strong>⚛️ Atom</strong></div>
+  <div>
+    <a href="#">Giới thiệu</a>
+    <a href="#">Quy trình</a>
+    <a href="#">Hình ảnh</a>
+    <a href="#">Bảng</a>
+  </div>
+</nav>
+
+<header>🚀 Hoạt động làm mô hình nguyên tử - Hóa học 10
+    <p>GV: Mai Vàng</p>
+</header>
+
+<section>
+  <h2>3.1. Hoạt động làm mô hình nguyên tử trong dạy học Hóa học lớp 10</h2>
+  <p>
+    Hoạt động làm mô hình nguyên tử được xây dựng nhằm hỗ trợ học sinh tiếp cận và hiểu sâu các kiến thức về cấu tạo nguyên tử, 
+    sự phân bố electron trong các lớp vỏ và mối quan hệ giữa cấu tạo nguyên tử với vị trí của nguyên tố trong bảng tuần hoàn cũng như tính chất 
+    hóa học cơ bản. Đây là những nội dung có tính trừu tượng cao, mang bản chất vi mô, đòi hỏi học sinh phải có khả năng tư duy không gian, trong 
+    khi hình vẽ hai chiều trong sách giáo khoa và phương pháp giảng giải truyền thống chưa đáp ứng đầy đủ yêu cầu này. Hoạt động làm mô hình nguyên 
+    tử được lồng ghép với các bài học thuộc chương Cấu tạo nguyên tử trong chương trình Hóa học lớp 10, bao gồm: thành phần nguyên tử, hạt nhân 
+    nguyên tử, nguyên tố hóa học, đồng vị, cấu tạo vỏ nguyên tử và cấu hình electron. 
+  </p>
+</section>
+
+<section>
+  <h2>Quy trình thực hiện hoạt động làm mô hình nguyên tử:</h2>
+
+    <div class="step"><h3>* Bước 1: Định hướng nhận thức và giao nhiệm vụ học tập</h3>
+        <p>
+            Giáo viên giới thiệu mục tiêu của hoạt động, làm rõ ý nghĩa của việc hình dung cấu 
+            trúc vi mô của nguyên tử đối với việc học tập Hóa học. Trên cơ sở đó, giáo viên tổ chức lớp học theo 19 nhóm nhỏ và 
+            giao nhiệm vụ cụ thể cho từng nhóm, mỗi nhóm chịu trách nhiệm thiết kế mô hình nguyên tử của một nguyên tố phù hợp với 
+            nội dung bài học. Việc giao nhiệm vụ được thực hiện rõ ràng, gắn với yêu cầu kiến thức và sản phẩm cần đạt.
+        </p>
+        <br>
+        <h3>* Hướng dẫn về các vật liệu có thể sử dụng và yêu cầu chuẩn bị trước. </h3>
+        <ul>
+            <li>Đất nặn nhiều màu sắc (hoặc xốp, hạt xốp, kẹo dẻo).</li>
+            <li>Que tăm, que xiên, dây thép nhỏ (để làm liên kết hoặc quỹ đạo). </li>
+            <li>Bìa cứng, giấy màu, kéo, keo dán. </li>
+            <li>Bút màu, bút dạ. </li>
+            <li>Vỏ hộp sữa, ống hút đã qua sử dụng, nắp chai nhựa, hạt cườm cũ...</li>
+        </ul>
+        <br>
+        <h3>* Giáo viên hướng dẫn các làm: </h3>
+        <p>
+            Hạt nhân: Dùng đất nặn/xốp màu khác nhau để tạo các hạt proton (ví dụ: màu đỏ) và neutron (ví dụ: màu xanh) rồi kết dính lại thành khối hạt nhân. 
+            Electron: Dùng các hạt đất nặn/xốp nhỏ hơn (ví dụ: màu vàng) để làm electron.
+            Lớp electron/Quỹ đạo: Dùng dây thép uốn cong thành các vòng tròn đồng tâm hoặc que tăm/que xiên gắn các electron vào các vị trí tương ứng trên các lớp. 
+            Chú thích: Dán nhãn ghi rõ tên nguyên tố, số hiệu nguyên tử, số khối, số proton, neutron, electron, cấu hình electron. 
+        </p>
+    </div>
+    <div class="step"><h3>*Bước 2: Thiết kế và lên ý tưởng </h3>
+        <ul style="list-style: none;">
+            <li>Nghiên cứu kiến thức về nguyên tử được giao (số proton, neutron, electron, số lớp, số electron lớp ngoài cùng).</li>
+            <li>Vẽ phác thảo mô hình dự kiến, lựa chọn vật liệu và cách thể hiện các thành phần của nguyên tử (ví dụ: màu sắc cho proton,
+                 neutron, electron; cách thể hiện quỹ đạo electron).
+            </li>
+            <br><image src="./img/anh1.png" style="max-width: 100%; height: auto;"></image>
+        </ul>
+    </div>
+    <div class="step"><h3>* Bước 3: Tổ chức thực hiện và hoàn thiện mô hình</h3>
+        <p>Học sinh tiến hành làm mô hình theo thiết kế của nhóm.</p>
+        <br><image src="./img/anh2.png" style="max-width: 100%; height: auto;"></image>
+    </div>
+    <div class="step"><h3>* Bước 4: Trình bày, thảo luận và củng cố kiến thức</h3>
+        <p>Sau khi hoàn thành, các nhóm trình bày mô hình trước lớp, giải thích cấu trúc nguyên tử, 
+            sự phân bố electron và liên hệ với vị trí của nguyên tố trong bảng tuần hoàn. Bên cạnh đó, 
+            các nhóm khác lắng nghe và đặt các câu hỏi cho nhóm thuyết trình nếu như chưa hiểu rõ, 
+            giáo viên có thể giải đáp thêm cho học sinh. Thông qua hoạt động này, học sinh được rèn luyện thêm kỹ năng diễn đạt, 
+            phong thái tự tin khi trình bày trước đám đông và đặt biệt giúp các em khắc sâu thêm kiến thức.
+        </p>
+        <br>
+        <image src="./img/anh3.png" style="max-width: 100%; height: auto;"></image>
+        <br>
+        <image src="./img/anh4.png" style="max-width: 100%; height: auto;"></image>
+    </div>
+    <div class="step"><h3>* Bước 5: Đánh giá và tổng kết </h3>
+        <ul style="list-style: none;">
+            <li>Giáo viên tổng kết, nhận xét chung về các sản phẩm, biểu dương các nhóm có sản phẩm tốt, sáng tạo. </li>
+            <li>Chốt lại kiến thức trọng tâm về cấu tạo nguyên tử thông qua các mô hình
+                Bên cạnh đó trong suốt quá trình làm sản phẩm để thuận tiện cho việc trao đổi các thông tin và kịp thời hướng dẫn khi học sinh 
+                gặp khó khăn thì học sinh có thể sử dụng trang web trực tuyến là LMS
+            </li>
+            <li style="list-style: none;"><a href="https://thpt-tranquangkhai.edu.vn/courses/2032">https://thpt-tranquangkhai.edu.vn/courses/2032</a></li>
+            <br>
+            <image src="./img/stem1.png" style="max-width: 100%; height: auto;"></image>
+            <li style="list-style: none;">
+                Để tạo môi trường cho các em cùng chia sẻ các nội dung 
+                mà nhóm đã thực hiện cũng như học hỏi các kinh nghiệm 
+                của các nhóm khác một cách nhanh chóng và rộng rãi hơn, 
+                giáo viên ngoài dùng hệ thống trực tuyến LMS quen thuộc 
+                với tính năng thảo luận nhóm thì giờ đây có thể mở rộng 
+                thêm một trang ứng dụng Padlet với nhiều tính năng giúp 
+                tổng hợp bài và trao đổi bài một cách rất hiệu quả và 
+                nhanh chóng.
+            </li>
+            <li style="list-style: none;"><a href="https://padlet.com/maivang712/stem-hoa-tc-l2k47vrjyknvhrqc">https://padlet.com/maivang712/stem-hoa-tc-l2k47vrjyknvhrqc</a></li>
+            <br>
+            <image src="./img/stem2.png" style="max-width: 100%; height: auto;"></image>
+        </ul>
+    </div>
+
+</section>
+
+<section>
+  <h2>Video hướng dẫn làm</h2>
+  <div class="gallery">
+    <video style="width: 100%; height: auto;" controls>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section>
+  <h2>Mô hình nguyên tử 3D</h2>
+  <div class="atom">
+    <div class="nucleus"></div>
+    <div class="orbit orbit1"><div class="electron"></div></div>
+    <div class="orbit orbit2"><div class="electron"></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Bảng nguyên tử</h2>
+  <table>
+    <tr><th>Nguyên tố</th><th>Kí hiệu</th><th>Số Z</th><th>Cấu hình e</th></tr>
+    <tr><td>Hiđro</td><td>H</td><td>1</td><td>1s1</td></tr>
+    <tr><td>Heli</td><td>He</td><td>2</td><td>1s2</td></tr>
+    <tr><td>Oxi</td><td>O</td><td>8</td><td>1s2 2s2 2p4</td></tr>
+    <tr><td>Natri</td><td>Na</td><td>11</td><td>1s2 2s2 2p6 3s1</td></tr>
+  </table>
+</section>
+
+<section>
+  <h1 style="text-align: center">Website</h1><br><br>
+        <button class="btn-1">
+            <a href="https://thpt-tranquangkhai.edu.vn/courses/2032">LMS</a>
+        </button>
+        <button class="btn-2">
+             <a href="https://padlet.com/maivang712/stem-hoa-tc-l2k47vrjyknvhrqc">Padlet</a>
+        </button>
+</section>
+
+<footer>
+  <p>© 2026 - Website học Hóa</p>
+</footer>
+
+</body>
+</html>
